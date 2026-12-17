@@ -43,6 +43,18 @@ jobs:
           ios-package-manager: ${{ matrix.ios-package-manager }}
 ```
 
+Extra steps before the build:
+
+```yaml
+      - uses: retyui/oss-react-native-build/build-app@v1
+        with:
+          platform: android
+          rn-ver: 0.88.1
+          pre-build-script: |
+            yarn add react-native-mmkv
+            echo "org.gradle.jvmargs=-Xmx4g" >> android/gradle.properties
+```
+
 ### `build-app` inputs
 
 | Input | Default | Notes |
@@ -54,6 +66,8 @@ jobs:
 | `ios-package-manager` | `pods` | `pods` / `spm` (RN ≥ 0.87) |
 | `android-arch` | `armeabi-v7a,arm64-v8a,x86,x86_64` | Pass one ABI (`x86_64`) for faster builds |
 | `app-file` | – | File that replaces the template's `App.js` / `App.tsx` |
+| `js-runner` | `false` | Injects a floating **JS** button; it opens a text input + Run button that executes JavaScript in the built app (`console.log` output and the result are shown), so you can download the artifact and test runtime code without rebuilding. Debug only |
+| `pre-build-script` | – | Shell commands run inside the generated app (cwd) after the library is installed and before `pod install` / Gradle: patch the Podfile, `gradle.properties`, `metro.config.js`, add dependencies, … Fails the build on error. Env: `APP_DIR`, `APP_NAME`, `RN_VERSION`, `RN_MINOR`, `PLATFORM`, `NEW_ARCH`, `MODULE_PATH` |
 | `store-artifacts` | `false` | Upload the `.apk` / `.app` |
 | `node-version`, `java-version`, `ruby-version`, `xcode-version` | auto | Override the picked toolchain |
 

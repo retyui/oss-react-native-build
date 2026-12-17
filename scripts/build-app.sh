@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Creates a temp RN app, installs the library into it and builds it.
 # Env: RN_SPEC (as given), RN_VERSION (exact), RN_MINOR, INIT_MODE, NEW_ARCH (1|0), PLATFORM,
-#      IOS_PACKAGE_MANAGER, ANDROID_ARCH, MODULE_PATH, APP_FILE, WORK_DIR
+#      IOS_PACKAGE_MANAGER, ANDROID_ARCH, MODULE_PATH, APP_FILE, JS_RUNNER (true|false), PRE_BUILD_SCRIPT, WORK_DIR
 set -euo pipefail
 set -x
 
@@ -96,6 +96,17 @@ fi
 if [[ -n "${APP_FILE:-}" ]]; then
   rm -f App.tsx App.ts App.js
   cp "$APP_FILE" App.js
+fi
+
+# 3b. Optional JS runner overlay (run JS in the built app without rebuilding)
+if [[ "${JS_RUNNER:-false}" == "true" ]]; then
+  node "$SCRIPTS_DIR/inject-js-runner.js" "$APP_DIR"
+fi
+
+# 3c. Optional user hook: shell commands run inside the app dir before pod install / gradle
+if [[ -n "${PRE_BUILD_SCRIPT:-}" ]]; then
+  export APP_DIR APP_NAME
+  bash -eo pipefail -c "$PRE_BUILD_SCRIPT"
 fi
 
 ./node_modules/.bin/react-native info || true

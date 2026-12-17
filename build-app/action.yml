@@ -27,6 +27,13 @@ inputs:
   app-file:
     description: 'Optional file (relative to the workspace) that replaces the app entry component App.js/App.tsx'
     required: false
+  js-runner:
+    description: 'Inject a floating "JS" button that opens a text input + Run button to execute JavaScript inside the built app (true or false). Debug tool: do not ship such builds'
+    required: false
+    default: 'false'
+  pre-build-script:
+    description: 'Shell commands to run inside the generated app (cwd) after the library is installed and before the native build (pod install / gradle). Env: APP_DIR, APP_NAME, RN_VERSION, RN_MINOR, PLATFORM, NEW_ARCH, MODULE_PATH'
+    required: false
   store-artifacts:
     description: 'Upload the built .apk / .app as a workflow artifact (true or false)'
     required: false
@@ -115,6 +122,8 @@ runs:
         ANDROID_ARCH: ${{ inputs.android-arch }}
         MODULE_PATH: ${{ inputs.module-to-install }}
         APP_FILE: ${{ inputs.app-file }}
+        JS_RUNNER: ${{ inputs.js-runner }}
+        PRE_BUILD_SCRIPT: ${{ inputs.pre-build-script }}
         WORK_DIR: ${{ runner.temp }}/rn-build-app
       run: bash "$GITHUB_ACTION_PATH/../scripts/build-app.sh"
 
