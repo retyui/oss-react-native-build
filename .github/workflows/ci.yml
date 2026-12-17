@@ -79,10 +79,9 @@ jobs:
     needs: matrix
     if: needs.matrix.outputs.skip != 'true' && needs.matrix.outputs.ios != '{"include":[]}'
     runs-on: macos-15
-    timeout-minutes: 90 # a hung runner otherwise holds a macOS slot for the default 6h
+    timeout-minutes: 120 # a hung runner otherwise holds a macOS slot for the default 6h
     strategy:
       fail-fast: false
-      max-parallel: 4 # leave a macOS slot (5 per account) for other repos
       matrix: ${{ fromJSON(needs.matrix.outputs.ios) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -93,6 +92,8 @@ jobs:
           new-arch-enabled: ${{ matrix.new-arch }}
           ios-package-manager: ${{ matrix.pm }}
           module-to-install: none
+          js-runner: true
+          store-artifacts: true
 
   unsupported:
     name: Rejects invalid combinations
