@@ -71,6 +71,8 @@ jobs:
           new-arch-enabled: ${{ matrix.new-arch }}
           module-to-install: none
           android-arch: x86_64
+          js-runner: true
+          store-artifacts: true
 
   ios:
     name: iOS RN ${{ matrix.rn }} new-arch=${{ matrix.new-arch }} ${{ matrix.pm }}
