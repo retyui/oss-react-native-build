@@ -66,8 +66,8 @@ Extra steps before the build:
 | `ios-package-manager` | `pods` | `pods` / `spm` (RN ≥ 0.87) |
 | `android-arch` | `armeabi-v7a,arm64-v8a,x86,x86_64` | Pass one ABI (`x86_64`) for faster builds |
 | `app-file` | – | File that replaces the template's `App.js` / `App.tsx` |
-| `js-runner` | `false` | Injects a floating **JS** button; it opens a text input + Run button that executes JavaScript in the built app (`console.log` output and the result are shown), so you can download the artifact and test runtime code without rebuilding. Debug only |
-| `pre-build-script` | – | Shell commands run inside the generated app (cwd) after the library is installed and before `pod install` / Gradle: patch the Podfile, `gradle.properties`, `metro.config.js`, add dependencies, … Fails the build on error. Env: `APP_DIR`, `APP_NAME`, `RN_VERSION`, `RN_MINOR`, `PLATFORM`, `NEW_ARCH`, `MODULE_PATH` |
+| `js-runner` | `false` | Injects a floating **JS** button that opens a code input (live preview + Run). Type an expression, statements with `return`, JSX (`<View><Text>hi</Text></View>` renders immediately), or a module (`import … / export default function Demo() {}`). `require('react-native').View` and any dependency of the app work; `View`, `Text`, `StyleSheet`, … are in scope. `console.log` output and the result are shown. Download the artifact and test runtime code without rebuilding. Debug only: arbitrary code runs in the app; Live mode re-runs the code while you type (toggle it off for side effects) |
+| `pre-build-script` | – | Shell commands run inside the generated app (cwd) after the library is installed (and `app-file` is applied) and before `pod install` / Gradle: patch the Podfile, `gradle.properties`, `metro.config.js`, add dependencies, … Fails the build on error. Env: `APP_DIR`, `APP_NAME`, `RN_VERSION`, `RN_MINOR`, `PLATFORM`, `NEW_ARCH`, `MODULE_PATH` |
 | `store-artifacts` | `false` | Upload the `.apk` / `.app` |
 | `node-version`, `java-version`, `ruby-version`, `xcode-version` | auto | Override the picked toolchain |
 

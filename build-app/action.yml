@@ -28,7 +28,7 @@ inputs:
     description: 'Optional file (relative to the workspace) that replaces the app entry component App.js/App.tsx'
     required: false
   js-runner:
-    description: 'Inject a floating "JS" button that opens a text input + Run button to execute JavaScript inside the built app (true or false). Debug tool: do not ship such builds'
+    description: 'Inject a floating "JS" button that opens a code input to run JavaScript / JSX (live preview, require() of the app dependencies) inside the built app (true or false). Debug tool: do not ship such builds'
     required: false
     default: 'false'
   pre-build-script:

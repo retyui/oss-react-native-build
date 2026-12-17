@@ -98,15 +98,17 @@ if [[ -n "${APP_FILE:-}" ]]; then
   cp "$APP_FILE" App.js
 fi
 
-# 3b. Optional JS runner overlay (run JS in the built app without rebuilding)
-if [[ "${JS_RUNNER:-false}" == "true" ]]; then
-  node "$SCRIPTS_DIR/inject-js-runner.js" "$APP_DIR"
-fi
-
-# 3c. Optional user hook: shell commands run inside the app dir before pod install / gradle
+# 3b. Optional user hook: shell commands run inside the app dir before pod install / gradle
 if [[ -n "${PRE_BUILD_SCRIPT:-}" ]]; then
   export APP_DIR APP_NAME
   bash -eo pipefail -c "$PRE_BUILD_SCRIPT"
+fi
+
+# 3c. Optional JS runner overlay (run JS/JSX in the built app without rebuilding).
+# After the user hook, so dependencies it adds are reachable from the runner.
+if [[ "${JS_RUNNER:-false}" == "true" ]]; then
+  yarn add sucrase@3.35.0 # compiles JSX typed into the runner
+  node "$SCRIPTS_DIR/inject-js-runner.js" "$APP_DIR"
 fi
 
 ./node_modules/.bin/react-native info || true
